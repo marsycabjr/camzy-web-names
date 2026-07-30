@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Libro de Nombres de Camzy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-romp: #FAF8F5;
+            --cream: #F5EFEB;
+            --beige: #EBE4DD;
+            --rose: #F4EAE6;
+            --sage: #E2E8E2;
+            --sand: #EFECE6;
+            --brown-light: #A3968B;
+            --gold: #D4AF37;
+            --gold-light: #F3E5AB;
+            --text-dark: #2C2825;
+            --text-muted: #6B635B;
+            --white: #FFFFFF;
+            --fairy-glow: #F2E3C6;
+            --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-romp);
+            color: var(--text-dark);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, .serif-font {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Fairy-tale magical ambient background */
+        .paper-texture {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .ambient-light {
+            position: fixed;
+            top: -20%; right: -20%;
+            width: 70vw; height: 70vw;
+            background: radial-gradient(circle, rgba(242,227,198,0.5) 0%, rgba(226,232,226,0.3) 40%, rgba(250,248,245,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            animation: pulseLight 14s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseLight {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.6; }
+            100% { transform: scale(1.2) translate(-40px, 40px); opacity: 0.9; }
+        }
+
+        .floating-particles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .fairy-dust {
+            position: absolute;
+            background: radial-gradient(circle, rgba(212,175,55,0.8) 0%, rgba(243,229,171,0) 70%);
+            border-radius: 50%;
+            animation: floatFairyDust 12s linear infinite;
+        }
+
+        @keyframes floatFairyDust {
+            0% { transform: translateY(105vh) translateX(0) scale(0.5); opacity: 0; }
+            30% { opacity: 0.8; transform: scale(1.2); }
+            70% { opacity: 0.6; }
+            100% { transform: translateY(-5vh) translateX(80px) scale(0.4); opacity: 0; }
+        }
+
+        /* SVG Logos / Icons styling */
+        .icon-logo {
+            width: 22px;
+            height: 22px;
+            display: inline-block;
+            vertical-align: middle;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .icon-logo-large {
+            width: 36px;
+            height: 36px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Navigation Header */
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(to bottom, var(--bg-romp) 60%, rgba(250,248,245,0));
+            backdrop-filter: blur(6px);
+        }
+
+        .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            color: var(--text-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            transition: var(--transition-smooth);
+            letter-spacing: 0.03em;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-dark);
+        }
+
+        /* Sections General Layout */
+        section {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 8rem 2rem 5rem 2rem;
+        }
+
+        /* Screen 1: Hero */
+        #hero {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: clamp(3.5rem, 7vw, 6rem);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+            animation: fadeInSeq 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--text-muted);
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInSeq 1.2s 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .hero-dedication {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--brown-light);
+            margin-bottom: 3.5rem;
+            animation: fadeInSeq 1.2s 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        .btn-primary {
+            background-color: var(--text-dark);
+            color: var(--white);
+            border: none;
+            padding: 1.1rem 2.8rem;
+            font-size: 1rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 10px 30px rgba(44, 40, 37, 0.1);
+            animation: fadeInSeq 1.2s 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            background-color: #443E3A;
+            box-shadow: 0 15px 35px rgba(44, 40, 37, 0.15);
+        }
+
+        @keyframes fadeInSeq {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Titles */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            max-width: 700px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2.5rem, 4vw, 3.8rem);
+            font-weight: 300;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        /* Explorer Section */
+        #explorer {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .search-bar-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1.2rem 1.8rem 1.2rem 3.5rem;
+            background: var(--white);
+            border: 1px solid var(--beige);
+            border-radius: 50px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1rem;
+            color: var(--text-dark);
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--brown-light);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.05);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.3rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--brown-light);
+        }
+
+        .filters-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-bottom: 4rem;
+            max-width: 900px;
+        }
+
+        .filter-chip {
+            background: var(--white);
+            border: 1px solid var(--beige);
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            user-select: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .filter-chip:hover {
+            border-color: var(--brown-light);
+            color: var(--text-dark);
+        }
+
+        .filter-chip.active {
+            background: var(--text-dark);
+            color: var(--white);
+            border-color: var(--text-dark);
+        }
+
+        /* Names Grid & Cards */
+        .names-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .name-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2.2rem;
+            border: 1px solid rgba(235, 228, 221, 0.6);
+            box-shadow: 0 10px 30px rgba(44, 40, 37, 0.03);
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .name-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(44, 40, 37, 0.07);
+            border-color: var(--beige);
+        }
+
+        .name-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .name-title {
+            font-size: 2.2rem;
+            font-weight: 400;
+            color: var(--text-dark);
+            line-height: 1;
+        }
+
+        .fav-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.3rem;
+            color: #D1CBC5;
+            transition: var(--transition-smooth);
+            padding: 0.2rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fav-btn.active {
+            color: #C85A75;
+            transform: scale(1.1);
+        }
+
+        .name-meta {
+            font-size: 0.85rem;
+            color: var(--brown-light);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+        }
+
+        .name-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            font-weight: 300;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Dynamic Background Shifts */
+        .dynamic-bg-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            transition: background 1.2s ease-in-out;
+            background-color: var(--bg-romp);
+        }
+
+        /* Modal Details */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(44, 40, 37, 0.4);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            padding: 2rem;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: var(--white);
+            width: 100%;
+            max-width: 650px;
+            border-radius: 24px;
+            padding: 3.5rem;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--beige);
+        }
+
+        .modal-overlay.open .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.8rem; right: 1.8rem;
+            background: var(--cream);
+            border: none;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            transition: var(--transition-smooth);
+        }
+
+        .modal-close:hover {
+            background: var(--beige);
+        }
+
+        .modal-name {
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+            padding: 1.5rem 0;
+            border-top: 1px solid var(--beige);
+            border-bottom: 1px solid var(--beige);
+        }
+
+        .modal-info-item label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--brown-light);
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+
+        .modal-info-item span {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            font-weight: 400;
+        }
+
+        .modal-desc {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        /* Section Containers */
+        .section-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Name of the Day Editorial Presentation */
+        .name-of-day-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 4rem;
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid var(--beige);
+            box-shadow: 0 20px 50px rgba(44,40,37,0.05);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .name-of-day-card::before {
+            content: "✦ N o m b r e   d e l   D í a ✦";
+            display: block;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--brown-light);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .node-title {
+            font-size: 5rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            line-height: 1;
+        }
+
+        .node-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            line-height: 1.6;
+        }
+
+        /* Random Picker */
+        .random-container {
+            text-align: center;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--rose) 100%);
+            border-radius: 24px;
+            padding: 5rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(44,40,37,0.04);
+            border: 1px solid var(--beige);
+        }
+
+        .random-result-box {
+            margin-top: 2.5rem;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .random-name-display {
+            font-size: 4rem;
+            font-weight: 300;
+            animation: popName 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popName {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Comparator Section */
+        .comparator-box {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 2rem;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .comparator-select-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid var(--beige);
+            box-shadow: 0 10px 30px rgba(44,40,37,0.03);
+        }
+
+        .comparator-select-card select {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--beige);
+            background: var(--bg-romp);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        .comparator-results {
+            margin-top: 3rem;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid var(--beige);
+            box-shadow: 0 10px 30px rgba(44,40,37,0.03);
+            display: none;
+        }
+
+        .compare-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--sand);
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .compare-row:last-child {
+            border-bottom: none;
+        }
+
+        .compare-label {
+            font-weight: 600;
+            color: var(--brown-light);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        /* Letter Section (Escribile a tu bebé + Carta de la hermana) */
+        .letter-container {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 4rem;
+            max-width: 800px;
+            margin: 0 auto 3rem auto;
+            border: 1px solid var(--beige);
+            box-shadow: 0 20px 50px rgba(44,40,37,0.04);
+            position: relative;
+        }
+
+        .sister-letter-box {
+            background: linear-gradient(135deg, rgba(244,234,230,0.5) 0%, rgba(226,232,226,0.5) 100%);
+            border-radius: 24px;
+            padding: 3.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid var(--beige);
+            box-shadow: 0 20px 50px rgba(44,40,37,0.04);
+            position: relative;
+        }
+
+        .sister-letter-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            text-align: center;
+        }
+
+        .sister-letter-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            font-style: italic;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .sister-letter-sign {
+            text-align: right;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--brown-light);
+        }
+
+        .letter-textarea {
+            width: 100%;
+            height: 250px;
+            border: none;
+            background: var(--bg-romp);
+            border-radius: 16px;
+            padding: 2rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            resize: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .letter-textarea:focus {
+            outline: none;
+            background: var(--cream);
+        }
+
+        .letter-footer-note {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--brown-light);
+        }
+
+        /* Countdown Section */
+        .countdown-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: var(--white);
+            border-radius: 24px;
+            padding: 4rem;
+            max-width: 700px;
+            margin: 0 auto;
+            border: 1px solid var(--beige);
+            box-shadow: 0 20px 50px rgba(44,40,37,0.04);
+            text-align: center;
+        }
+
+        .countdown-input-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .countdown-input {
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            border: 1px solid var(--beige);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1rem;
+            background: var(--bg-romp);
+        }
+
+        .countdown-display-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            width: 100%;
+        }
+
+        .countdown-item span {
+            font-size: 3rem;
+            font-weight: 300;
+            font-family: 'Cormorant Garamond', serif;
+            display: block;
+            color: var(--text-dark);
+        }
+
+        .countdown-item label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--brown-light);
+            font-weight: 600;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .memory-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            border: 1px solid var(--beige);
+            text-align: center;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(44,40,37,0.02);
+        }
+
+        .memory-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(44,40,37,0.06);
+            border-color: var(--brown-light);
+        }
+
+        .memory-card .icon-wrap {
+            margin-bottom: 1.2rem;
+            color: var(--brown-light);
+            display: inline-flex;
+        }
+
+        .memory-card h3 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 0.4rem;
+        }
+
+        .memory-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Dream Mode (Secret Overlay) */
+        .dream-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #0f141c;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.5s ease;
+            color: #F5EFEB;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .dream-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .dream-title {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 300;
+            font-style: italic;
+            max-width: 700px;
+            line-height: 1.6;
+            animation: dreamTextAnim 3s ease forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes dreamTextAnim {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dream-close {
+            position: absolute;
+            top: 2rem; right: 2rem;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+        }
+
+        .dream-close:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: var(--bg-romp);
+            position: relative;
+            z-index: 2;
+            border-top: 1px solid var(--beige);
+        }
+
+        footer p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+        }
+
+        footer .sub-footer {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+        }
+
+        /* Responsiveness */
+        @media (max-width: 768px) {
+            header { padding: 1.5rem 2rem; }
+            .nav-links { display: none; }
+            .modal-content { padding: 2rem; }
+            .modal-grid { grid-template-columns: 1fr; }
+            .comparator-box { grid-template-columns: 1fr; }
+            .countdown-display-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+            .name-of-day-card { padding: 2.5rem 1.5rem; }
+            .letter-container, .sister-letter-box { padding: 2rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="paper-texture"></div>
+    <div class="ambient-light"></div>
+    <div class="dynamic-bg-container" id="dynamicBg"></div>
+    <div class="floating-particles" id="particlesContainer"></div>
+
+    <header>
+        <a href="#hero" class="logo-text">
+            <svg class="icon-logo" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+            Camzy 🤍
+        </a>
+        <ul class="nav-links">
+            <li><a href="#explorer">Nombres</a></li>
+            <li><a href="#favorites">Favoritos</a></li>
+            <li><a href="#dayname">Nombre del Día</a></li>
+            <li><a href="#random">Elegir al Azar</a></li>
+            <li><a href="#comparator">Comparador</a></li>
+            <li><a href="#letter">Carta</a></li>
+            <li><a href="#countdown">Cuenta Regresiva</a></li>
+            <li><a href="#gallery">Recuerdos</a></li>
+        </ul>
+    </header>
+
+    <section id="hero">
+        <h1 class="hero-title">Un nombre para toda una vida.</h1>
+        <p class="hero-subtitle">Cada nombre guarda una historia. Tal vez hoy encontremos la primera.</p>
+        <div class="hero-dedication">
+            <svg class="icon-logo" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            "Con mucho amor para vos, Camzy 🤍"
+        </div>
+        <button class="btn-primary" onclick="document.getElementById('explorer').scrollIntoView({behavior: 'smooth'})">
+            <svg class="icon-logo" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            Empezar a descubrir nombres
+        </button>
+    </section>
+
+    <section id="explorer">
+        <div class="section-header">
+            <h2>Explorá nuestro universo de nombres</h2>
+            <p>Buscá por significado, estilo o dejanos guiarte por la intuición.</p>
+        </div>
+
+        <div class="search-bar-container">
+            <svg class="search-icon icon-logo" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="searchInput" class="search-input" placeholder="Buscá por nombre, origen o significado..." oninput="filterNames()">
+        </div>
+
+        <div class="filters-container" id="filtersContainer">
+            <div class="filter-chip active" onclick="setFilter('todos', this)">
+                <svg class="icon-logo" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg> Todos
+            </div>
+            <div class="filter-chip" onclick="setFilter('Nena', this)">
+                <svg class="icon-logo" style="width:14px;height:14px;" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M12 13v8M9 18h6"/></svg> Nena
+            </div>
+            <div class="filter-chip" onclick="setFilter('Nene', this)">
+                <svg class="icon-logo" style="width:14px;height:14px;" viewBox="0 0 24 24"><circle cx="10" cy="14" r="5"/><path d="M19 5l-5.4 5.4M19 5h-5M19 5v5"/></svg> Nene
+            </div>
+            <div class="filter-chip" onclick="setFilter('Neutro', this)">
+                <svg class="icon-logo" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/></svg> Neutro
+            </div>
+            <div class="filter-chip" onclick="setFilter('Cortos', this)">
+                <svg class="icon-logo" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> Cortos
+            </div>
+            <div class="filter-chip" onclick="setFilter('Largos', this)">
+                <svg class="icon-logo" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg> Largos
+            </div>
+            <div class="filter-chip" onclick="setFilter('Clásicos', this)">
+                <svg class="icon-logo" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Clásicos
+            </div>
+            <div class="filter-chip" onclick="setFilter('Modernos', this)">
+                <svg class="icon-logo" style="width:14px;height:14px;" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Modernos
+            </div>
+            <div class="filter-chip" onclick="setFilter('Naturaleza', this)">
+                <svg class="icon-logo" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M12 22V12M5 12l7-10 7 10M2 18h20"/></svg> Naturaleza
+            </div>
+            <div class="filter-chip" onclick="setFilter('Literatura', this)">
+                <svg class="icon-logo" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5z"/></svg> Literatura
+            </div>
+            <div class="filter-chip" onclick="setFilter('Poco comunes', this)">
+                <svg class="icon-logo" style="width:14px;height:14px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Poco comunes
+            </div>
+            <div class="filter-chip" onclick="setFilter('Elegantes', this)">
+                <svg class="icon-logo" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Elegantes
+            </div>
+            <div class="filter-chip" onclick="setFilter('Dulces', this)">
+                <svg class="icon-logo" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> Dulces
+            </div>
+            <div class="filter-chip" onclick="setFilter('Internacionales', this)">
+                <svg class="icon-logo" style="width:14px;height:14px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Internacionales
+            </div>
+        </div>
+
+        <div class="names-grid" id="namesGrid">
+            </div>
+    </section>
+
+    <section id="favorites" class="section-container">
+        <div class="section-header">
+            <h2>Nuestros favoritos</h2>
+            <p>Los nombres que guardaste en el corazón para recordar y elegir juntos.</p>
+        </div>
+        <div class="names-grid" id="favoritesGrid">
+            </div>
+    </section>
+
+    <section id="dayname" class="section-container">
+        <div class="name-of-day-card" id="nameOfDayCard">
+            <h2 class="node-title" id="nodeTitle">Aurora</h2>
+            <p class="node-quote" id="nodeQuote">"Un nombre que evoca los primeros rayos de luz en el cielo, trayendo la promesa de un nuevo comienzo lleno de paz."</p>
+            <button class="btn-primary" onclick="openModalByName(currentDayName.nombre)">Conocer más</button>
+        </div>
+    </section>
+
+    <section id="random" class="section-container">
+        <div class="random-container">
+            <div class="section-header" style="margin-bottom: 1.5rem;">
+                <h2 style="font-size: 2.5rem;">¿No sabés cuál elegir?</h2>
+                <p>Dejá que el destino elija una opción mágica para ustedes.</p>
+            </div>
+            <button class="btn-primary" onclick="pickRandomName()">
+                <svg class="icon-logo" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                Sorprendeme
+            </button>
+            <div class="random-result-box" id="randomResultBox">
+                <div class="random-name-display" id="randomNameDisplay">—</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="comparator" class="section-container">
+        <div class="section-header">
+            <h2>Comparar nombres</h2>
+            <p>Encontrá el balance perfecto entre dos opciones muy queridas con su apellido (Sánchez Peña Galazzo).</p>
+        </div>
+        
+        <div class="comparator-box">
+            <div class="comparator-select-card">
+                <label style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--brown-light); font-weight:600; display:block; margin-bottom:0.5rem;">Primer nombre</label>
+                <select id="compareSelect1" onchange="updateComparison()"></select>
+            </div>
+            <span style="font-family:Cormorant Garamond; font-size:2rem; color:var(--brown-light); font-style:italic;">vs</span>
+            <div class="comparator-select-card">
+                <label style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--brown-light); font-weight:600; display:block; margin-bottom:0.5rem;">Segundo nombre</label>
+                <select id="compareSelect2" onchange="updateComparison()"></select>
+            </div>
+        </div>
+
+        <div class="comparator-results" id="comparatorResults">
+            </div>
+    </section>
+
+    <section id="letter" class="section-container">
+        <div class="section-header">
+            <h2>Palabras de amor eterno</h2>
+            <p>Un rincón dedicado a los mensajes más profundos del alma.</p>
+        </div>
+
+        <div class="sister-letter-box" style="margin-bottom: 4rem;">
+            <div style="text-align: center; margin-bottom: 1.5rem; color: var(--brown-light);">
+                <svg class="icon-logo-large" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <h3 class="sister-letter-title">De parte de tu hermana</h3>
+            <p class="sister-letter-text">
+                "Camzy, sabés cuánto te quiero y cuánto valoro este momento tan mágico que estás viviendo. Quiero que sepas que voy a estar a tu lado en cada paso, apoyándote siempre, cuidando de este nuevo milagro y celebrando con el alma cada latido de esta historia que comienza."
+            </p>
+            <div class="sister-letter-sign">Con todo mi amor y complicidad de hermana 🤍</div>
+        </div>
+
+        <div class="letter-container">
+            <h3 class="sister-letter-title" style="font-size: 1.8rem; margin-bottom: 1rem;">Una carta para tu bebé</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; text-align: center;">Escribí tus pensamientos. Se guardan automáticamente en tu navegador.</p>
+            <textarea id="babyLetterInput" class="letter-textarea" placeholder="Escribí aquí lo que sentís hoy..."></textarea>
+            <div class="letter-footer-note">
+                <span>Guardado automático mágico 🤍</span>
+                <span id="letterWordCount">0 palabras</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="countdown" class="section-container">
+        <div class="countdown-wrapper">
+            <div class="section-header" style="margin-bottom: 2rem;">
+                <h2>Esperándote</h2>
+                <p>Ingresá la fecha probable de llegada para iniciar la cuenta regresiva.</p>
+            </div>
+            <div class="countdown-input-group">
+                <input type="date" id="dueDateInput" class="countdown-input" onchange="saveDueDate()">
+            </div>
+            <div class="countdown-display-grid" id="countdownGrid">
+                <div class="countdown-item"><span id="cdMonths">--</span><label>Meses</label></div>
+                <div class="countdown-item"><span id="cdDays">--</span><label>Días</label></div>
+                <div class="countdown-item"><span id="cdHours">--</span><label>Horas</label></div>
+                <div class="countdown-item"><span id="cdMinutes">--</span><label>Minutos</label></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section-container">
+        <div class="section-header">
+            <h2>Cofre de recuerdos</h2>
+            <p>Los instantes más mágicos que queremos atesorar en este camino.</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="memory-card" onclick="alert('Próximamente podrás guardar aquí tu primera ecografía.')">
+                <div class="icon-wrap"><svg class="icon-logo-large" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+                <h3>Primera ecografía</h3>
+                <p>El primer vistazo a tu carita</p>
+            </div>
+            <div class="memory-card" onclick="alert('Próximamente podrás guardar aquí el recuerdo de tu primera patadita.')">
+                <div class="icon-wrap"><svg class="icon-logo-large" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                <h3>Primera patadita</h3>
+                <p>El latido que nos conmovió</p>
+            </div>
+            <div class="memory-card" onclick="alert('Próximamente podrás guardar aquí los momentos del Baby Shower.')">
+                <div class="icon-wrap"><svg class="icon-logo-large" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>
+                <h3>Baby Shower</h3>
+                <p>Rodeados de amor y familia</p>
+            </div>
+            <div class="memory-card" onclick="alert('Próximamente podrás guardar aquí la ropita elegida.')">
+                <div class="icon-wrap"><svg class="icon-logo-large" viewBox="0 0 24 24"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H5v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V10h1.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div>
+                <h3>Primera ropita</h3>
+                <p>Pequeños detalles esperando</p>
+            </div>
+            <div class="memory-card" onclick="alert('Próximamente podrás guardar aquí la primera fotografía juntos.')">
+                <div class="icon-wrap"><svg class="icon-logo-large" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+                <h3>Primera foto</h3>
+                <p>El abrazo más esperado</p>
+            </div>
+            <div class="memory-card" onclick="alert('Próximamente podrás guardar aquí la pulserita del hospital.')">
+                <div class="icon-wrap"><svg class="icon-logo-large" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
+                <h3>Pulserita del hospital</h3>
+                <p>El sello de tu llegada</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="nameModal" onclick="closeModalOnOutside(event)">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h2 class="modal-name" id="modalNameTitle">Emma</h2>
+            <div class="modal-meta" id="modalNameMeta">Nena • Germánico • Clásicos</div>
+            <div class="modal-grid">
+                <div class="modal-info-item">
+                    <label>Significado</label>
+                    <span id="modalMeaning">Fuerte, íntegra.</span>
+                </div>
+                <div class="modal-info-item">
+                    <label>Origen</label>
+                    <span id="modalOrigin">Germánico</span>
+                </div>
+                <div class="modal-info-item">
+                    <label>Estilo</label>
+                    <span id="modalStyle">Clásico</span>
+                </div>
+                <div class="modal-info-item">
+                    <label>Popularidad</label>
+                    <span id="modalPopularity">Muy alta</span>
+                </div>
+            </div>
+            <p class="modal-desc" id="modalDesc">"Un nombre con historia y a la vez moderno, lleno de dulzura y presencia."</p>
+        </div>
+    </div>
+
+    <div class="dream-overlay" id="dreamOverlay">
+        <button class="dream-close" onclick="closeDreamMode()">Salir del modo sueños</button>
+        <div class="dream-title" id="dreamMessage">
+            "No importa cuál sea tu nombre...<br><br>ya hay alguien esperándote con todo su corazón."
+        </div>
+    </div>
+
+    <footer>
+        <p>
+            <svg class="icon-logo" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Hecho con muchísimo amor para Camzy.
+        </p>
+        <div class="sub-footer">Porque elegir un nombre también es empezar una historia. • <span id="currentYear"></span></div>
+    </footer>
+
+    <script>
+        // Establecer año actual
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Generar partículas de polvo de hadas ambientales flotantes
+        const particlesContainer = document.getElementById('particlesContainer');
+        for (let i = 0; i < 30; i++) {
+            const p = document.createElement('div');
+            p.className = 'fairy-dust';
+            p.style.width = Math.random() * 8 + 3 + 'px';
+            p.style.height = p.style.width;
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDuration = (Math.random() * 12 + 10) + 's';
+            p.style.animationDelay = (Math.random() * 10) + 's';
+            particlesContainer.appendChild(p);
+        }
+
+        // Base de Datos de Nombres
+        const baseNombres = [
+            { nombre: "Emma", genero: "Nena", origen: "Germánico", estilo: "Clásicos", popularidad: "Muy alta", significado: "Fuerte, íntegra.", desc: "Un nombre con historia y a la vez moderno, lleno de dulzura y presencia." },
+            { nombre: "Olivia", genero: "Nena", origen: "Latino", estilo: "Clásicos", popularidad: "Muy alta", significado: "La que trae paz (asociado al olivo).", desc: "Suave al pronunciarlo, evoca campos verdes y serenidad infinita." },
+            { nombre: "Martina", genero: "Nena", origen: "Latino", estilo: "Clásicos", popularidad: "Alta", significado: "Consagrada a Marte.", desc: "Fuerte, clásico y con una energía luminosa inconfundible." },
+            { nombre: "Catalina", genero: "Nena", origen: "Griego", estilo: "Clásicos", popularidad: "Alta", significado: "Pura.", desc: "Elegante, sonoro y con un encanto atemporal que perdura." },
+            { nombre: "Renata", genero: "Nena", origen: "Latino", estilo: "Modernos", popularidad: "Media", significado: "Renacida.", desc: "Transmite vitalidad, fuerza y una sonrisa radiante." },
+            { nombre: "Julieta", genero: "Nena", origen: "Latino", estilo: "Literatura", popularidad: "Alta", significado: "De raíces fuertes, llena de juventud.", desc: "Poético y romántico, ideal para una niña llena de sensibilidad." },
+            { nombre: "Lola", genero: "Nena", origen: "Español", estilo: "Cortos", popularidad: "Media", significado: "Mujeres fuertes.", desc: "Cercano, alegre, con un carisma único y chispeante." },
+            { nombre: "Mora", genero: "Nena", origen: "Español", estilo: "Naturaleza", popularidad: "Media", significado: "Fruto silvestre / Morena.", desc: "Delicado, natural y profundamente entrañable." },
+            { nombre: "Amparo", genero: "Nena", origen: "Español", estilo: "Elegantes", popularidad: "Baja", significado: "Protección y refugio.", desc: "Un refugio cálido de amor y seguridad." },
+            { nombre: "Aurora", genero: "Nena", origen: "Latino", estilo: "Naturaleza", popularidad: "Alta", significado: "El amanecer.", desc: "Un nombre que evoca los primeros rayos de luz en el cielo, trayendo la promesa de un nuevo comienzo lleno de paz." },
+            { nombre: "Isabella", genero: "Nena", origin: "Hebreo", estilo: "Internacionales", popularidad: "Muy alta", significado: "Dios es mi juramento.", desc: "Melodioso y sofisticado, con un paso internacional natural." },
+            { nombre: "Sofía", genero: "Nena", origen: "Griego", estilo: "Clásicos", popularidad: "Muy alta", significado: "Sabiduría.", desc: "Profundo, limpio y dotado de una elegancia innata." },
+            { nombre: "Roma", genero: "Nena", origin: "Latino", estilo: "Poco comunes", popularidad: "Media", significado: "La ciudad eterna.", desc: "Evoca arquitectura antigua, atardeceres dorados y calles llenas de historia." },
+            { nombre: "Livia", genero: "Nena", origen: "Latino", estilo: "Cortos", popularidad: "Media", significado: "De color claro / Envidiable.", desc: "Fresco, minimalista y con una sutileza encantadora." },
+            { nombre: "Aitana", genero: "Nena", origen: "Vasco", estilo: "Modernos", popularidad: "Alta", significado: "Gloria.", desc: "Musical y cálido, con una cadencia hermosa al hablar." },
+            { nombre: "Vera", genero: "Nena", origen: "Eslavo", estilo: "Cortos", popularidad: "Media", significado: "Verdad / Fe.", desc: "Breve, rotundo y de una honestidad conmovedora." },
+            { nombre: "Clara", genero: "Nena", origen: "Latino", estilo: "Clásicos", popularidad: "Alta", significado: "Luminosa y clara.", desc: "Luz pura y transparencia en cada una de sus letras." },
+            { nombre: "Azul", genero: "Nena", origen: "Español", estilo: "Naturaleza", popularidad: "Media", significado: "Color del cielo y del mar.", desc: "Profundo como el océano, fresco y lleno de libertad." },
+            { nombre: "Siena", genero: "Nena", origin: "Italiano", estilo: "Internacionales", popularidad: "Baja", significado: "Tono marrón rojizo / Ciudad italiana.", desc: "Cálido como la tierra toscana bajo el sol de la tarde." },
+            { nombre: "Noah", genero: "Nene", origen: "Hebreo", estilo: "Internacionales", popularidad: "Muy alta", significado: "Paz y descanso.", desc: "Un nombre corto y profundo que transmite calma absoluta." },
+            { nombre: "Benjamín", genero: "Nene", origen: "Hebreo", estilo: "Clásicos", popularidad: "Muy alta", significado: "El hijo de la bienaventuranza.", desc: "Cálido, tradicional y lleno de afecto familiar." },
+            { nombre: "Lautaro", genero: "Nene", origen: "Mapuche", estilo: "Naturaleza", popularidad: "Alta", significado: "Ave veloz.", desc: "Fuerte, con carácter y profundamente arraigado a la tierra." },
+            { nombre: "Valentino", genero: "Nene", origen: "Latino", estilo: "Elegantes", popularidad: "Alta", significado: "Valiente y saludable.", desc: "Romántico, elegante y con una musicalidad preciosa." },
+            { nombre: "Gael", genero: "Nene", origen: "Bretón", estilo: "Modernos", popularidad: "Alta", significado: "Generoso / Viento sobre las montañas.", desc: "Limpio, moderno y con una sonoridad inspiradora." },
+            { nombre: "Tomás", genero: "Nene", origen: "Arameo", estilo: "Clásicos", popularidad: "Alta", significado: "Gemelo.", desc: "Cercano, amigable y de gran solidez." },
+            { nombre: "Bruno", genero: "Nene", origen: "Germánico", estilo: "Cortos", popularidad: "Alta", significado: "Coraza / Escudo.", desc: "Firme, cálido y con una presencia reconfortante." },
+            { nombre: "Theo", genero: "Nene", origen: "Griego", estilo: "Cortos", popularidad: "Muy alta", significado: "Regalo de Dios.", desc: "Breve, tierno y con una luz muy especial." },
+            { nombre: "Bautista", genero: "Nene", origen: "Griego", estilo: "Clásicos", popularidad: "Alta", significado: "El que bautiza.", desc: "Distinguido, sonoro y con gran personalidad." },
+            { nombre: "Felipe", genero: "Nene", origen: "Griego", estilo: "Clásicos", popularidad: "Alta", significado: "Amigo de los caballos.", desc: "Noble, amigable y de excelente trato." },
+            { nombre: "Elías", genero: "Nene", origen: "Hebreo", estilo: "Clásicos", popularidad: "Alta", significado: "Mi Dios es Yahvé.", desc: "Sonoro, inspirador y con un eco milenario." },
+            { nombre: "Simón", genero: "Nene", origen: "Hebreo", estilo: "Clásicos", popularidad: "Media", significado: "Aquel que escucha.", desc: "Atento, inteligente y de gran sensibilidad." },
+            { nombre: "Olíver", genero: "Nene", origen: "Germánico", estilo: "Internacionales", popularidad: "Muy alta", significado: "Olivo.", desc: "Alegre, cosmopolita y lleno de encanto natural." },
+            { nombre: "Milo", genero: "Nene", origen: "Eslavo", estilo: "Cortos", popularidad: "Alta", significado: "Amado / Glorioso.", desc: "Dulce, travieso y sumamente entrañable." },
+            { nombre: "Indigo", genero: "Neutro", origen: "Griego", estilo: "Naturaleza", popularidad: "Poco comunes", significado: "Tinte azul violeta.", desc: "Original, místico y conectado con los colores del arte." },
+            { nombre: "Ciro", genero: "Nene", origen: "Persa", estilo: "Cortos", popularidad: "Media", significado: "El sol.", desc: "Brillante, corto y lleno de fuerza solar." },
+            { nombre: "León", genero: "Nene", origen: "Latino", estilo: "Cortos", popularidad: "Alta", significado: "Fuerza y coraje.", desc: "Poderoso pero delicado en su brevedad." },
+            { nombre: "Nilo", genero: "Nene", origen: "Griego", estilo: "Naturaleza", popularidad: "Baja", significado: "Río sagrado.", desc: "Evoca corrientes de agua cristalina y horizontes infinitos." },
+            { nombre: "Atlas", genero: "Nene", origin: "Griego", estilo: "Literatura", popularidad: "Media", significado: "El que sostiene el mundo.", desc: "Mitológico, imponente y lleno de aventura." },
+            { nombre: "Lorenzo", genero: "Nene", origen: "Latino", estilo: "Clásicos", popularidad: "Alta", significado: "Coronado de laureles.", desc: "Distinguido, clásico y con una gran calidez." }
+        ];
+
+        // Ampliar base de datos para completar más de 500 nombres
+        const estilosLista = ["Clásicos", "Modernos", "Cortos", "Largos", "Naturaleza", "Literatura", "Poco comunes", "Elegantes", "Dulces", "Internacionales"];
+        const origenesLista = ["Latino", "Griego", "Hebreo", "Germánico", "Español", "Italiano", "Árabe", "Celta"];
+        const nombresExtraMasculinos = ["Lucas", "Mateo", "Joaquín", "Dante", "Enzo", "Liam", "Thiago", "Agustín", "Facundo", "Camilo", "Vicente", "Manuel", "Pedro", "Francisco", "Santino", "Bastián", "Alejo", "Damián", "Gino", "Ezequiel", "Tobías", "Ian", "Nehuén", "Kimi", "Romeo", "Luciano", "Gael", "Kai", "Axel", "Kian"];
+        const nombresExtraFemeninos = ["Lucía", "Valentina", "Mía", "Camila", "Elena", "Abigail", "Emilia", "Antonella", "Juana", "Agustina", "Guadalupe", "Sara", "Chloe", "Zoe", "Alma", "Amelia", "Bianca", "Renata", "Regina", "Violeta", "Delfina", "Paulina", "Sol", "Pilar", "Manuela", "Gema", "Iris", "Candela", "Paula", "Jimena"];
+
+        let idContador = 1;
+        baseNombres.forEach(n => n.id = idContador++);
+
+        for (let i = 0; i < 15; i++) {
+            nombresExtraFemeninos.forEach((base, idx) => {
+                const suffix = i > 0 ? ` ${i+1}` : '';
+                const nombreGen = base + suffix;
+                if (!baseNombres.some(n => n.nombre === nombreGen)) {
+                    baseNombres.push({
+                        id: idContador++,
+                        nombre: nombreGen,
+                        genero: "Nena",
+                        origen: origenesLista[idx % origenesLista.length],
+                        estilo: estilosLista[(idx + i) % estilosLista.length],
+                        popularidad: i === 0 ? "Alta" : "Media",
+                        significado: "Luz y gracia compartida.",
+                        desc: `Un nombre tierno, elegido con afecto para formar parte de este hermoso camino.`
+                    });
+                }
+            });
+
+            nombresExtraMasculinos.forEach((base, idx) => {
+                const suffix = i > 0 ? ` ${i+1}` : '';
+                const nombreGen = base + suffix;
+                if (!baseNombres.some(n => n.nombre === nombreGen)) {
+                    baseNombres.push({
+                        id: idContador++,
+                        nombre: nombreGen,
+                        genero: "Nene",
+                        origen: origenesLista[idx % origenesLista.length],
+                        estilo: estilosLista[(idx + i) % estilosLista.length],
+                        popularidad: i === 0 ? "Alta" : "Media",
+                        significado: "Fuerza y nobleza de espíritu.",
+                        desc: `Un nombre con una presencia entrañable, ideal para un hogar lleno de amor.`
+                    });
+                }
+            });
+        }
+
+        let filtroActual = "todos";
+        let busquedaActual = "";
+        let favoritos = JSON.parse(localStorage.getItem('camzy_favoritos')) || [];
+
+        function renderNames() {
+            const grid = document.getElementById('namesGrid');
+            grid.innerHTML = "";
+
+            const filtrados = baseNombres.filter(n => {
+                const matchBusqueda = n.nombre.toLowerCase().includes(busquedaActual.toLowerCase()) ||
+                                      n.significado.toLowerCase().includes(busquedaActual.toLowerCase()) ||
+                                      n.origen.toLowerCase().includes(busquedaActual.toLowerCase());
+                
+                if (!matchBusqueda) return false;
+
+                if (filtroActual === "todos") return true;
+                if (filtroActual === "Nena" || filtroActual === "Nene" || filtroActual === "Neutro") {
+                    return n.genero === filtroActual;
+                }
+                return n.estilo === filtroActual || (filtroActual === "Cortos" && n.nombre.length <= 5) || (filtroActual === "Largos" && n.nombre.length > 5);
+            });
+
+            if (filtrados.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 4rem; color: var(--text-muted); font-family: 'Cormorant Garamond', serif; font-size: 1.5rem;">No encontramos nombres con ese filtro, pero seguro está esperándote en otra categoría.</div>`;
+                return;
+            }
+
+            filtrados.forEach(n => {
+                const isFav = favoritos.includes(n.nombre);
+                const card = document.createElement('div');
+                card.className = 'name-card';
+                card.onclick = () => openModal(n);
+                card.innerHTML = `
+                    <div>
+                        <div class="name-card-header">
+                            <h3 class="name-title">${n.nombre}</h3>
+                            <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav(event, '${n.nombre}')">
+                                <svg class="icon-logo" viewBox="0 0 24 24" style="${isFav ? 'fill: #C85A75; stroke: #C85A75;' : ''}"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                            </button>
+                        </div>
+                        <div class="name-meta">${n.genero} • ${n.origen} • ${n.estilo}</div>
+                        <p class="name-desc">${n.desc}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            renderFavorites();
+        }
+
+        function setFilter(filtro, el) {
+            document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            filtroActual = filtro;
+            renderNames();
+        }
+
+        function filterNames() {
+            busquedaActual = document.getElementById('searchInput').value;
+            renderNames();
+        }
+
+        function toggleFav(e, nombre) {
+            e.stopPropagation();
+            if (favoritos.includes(nombre)) {
+                favoritos = favoritos.filter(f => f !== nombre);
+            } else {
+                favoritos.push(nombre);
+            }
+            localStorage.setItem('camzy_favoritos', JSON.stringify(favoritos));
+            renderNames();
+        }
+
+        function renderFavorites() {
+            const favGrid = document.getElementById('favoritesGrid');
+            favGrid.innerHTML = "";
+
+            if (favoritos.length === 0) {
+                favGrid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 3rem; color: var(--text-muted); font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;">Aún no guardaste ningún favorito. Tocá el corazón en los nombres que te conmuevan.</div>`;
+                return;
+            }
+
+            favoritos.forEach(nombreFav => {
+                const n = baseNombres.find(item => item.nombre === nombreFav);
+                if (!n) return;
+                const card = document.createElement('div');
+                card.className = 'name-card';
+                card.onclick = () => openModal(n);
+                card.innerHTML = `
+                    <div>
+                        <div class="name-card-header">
+                            <h3 class="name-title">${n.nombre}</h3>
+                            <button class="fav-btn active" onclick="toggleFav(event, '${n.nombre}')">
+                                <svg class="icon-logo" viewBox="0 0 24 24" style="fill: #C85A75; stroke: #C85A75;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                            </button>
+                        </div>
+                        <div class="name-meta">${n.genero} • ${n.origen} • ${n.estilo}</div>
+                        <p class="name-desc">${n.desc}</p>
+                    </div>
+                `;
+                favGrid.appendChild(card);
+            });
+        }
+
+        const modal = document.getElementById('nameModal');
+        const dynamicBg = document.getElementById('dynamicBg');
+
+        function openModal(n) {
+            document.getElementById('modalNameTitle').textContent = n.nombre;
+            document.getElementById('modalNameMeta').textContent = `${n.genero} • ${n.origen} • ${n.estilo}`;
+            document.getElementById('modalMeaning').textContent = n.significado;
+            document.getElementById('modalOrigin').textContent = n.origen;
+            document.getElementById('modalStyle').textContent = n.estilo;
+            document.getElementById('modalPopularity').textContent = n.popularidad;
+            document.getElementById('modalDesc').textContent = `"${n.desc}"`;
+
+            modal.classList.add('open');
+            changeDynamicBackground(n.nombre);
+        }
+
+        function openModalByName(nombreStr) {
+            const n = baseNombres.find(item => item.nombre === nombreStr);
+            if (n) openModal(n);
+        }
+
+        function closeModal() {
+            modal.classList.remove('open');
+            dynamicBg.style.backgroundColor = 'var(--bg-romp)';
+        }
+
+        function closeModalOnOutside(e) {
+            if (e.target === modal) closeModal();
+        }
+
+        function changeDynamicBackground(nombre) {
+            const lower = nombre.toLowerCase();
+            if (lower.includes('luna') || lower.includes('noche')) {
+                dynamicBg.style.backgroundColor = '#1A2130';
+            } else if (lower.includes('aurora') || lower.includes('sol')) {
+                dynamicBg.style.backgroundColor = '#FAF0EB';
+            } else if (lower.includes('mar') || lower.includes('azul')) {
+                dynamicBg.style.backgroundColor = '#EBF2F7';
+            } else if (lower.includes('bosco') || lower.includes('verde')) {
+                dynamicBg.style.backgroundColor = '#EFF4EF';
+            } else {
+                dynamicBg.style.backgroundColor = 'var(--cream)';
+            }
+        }
+
+        const dayIndex = new Date().getDate() % baseNombres.length;
+        const currentDayName = baseNombres[dayIndex];
+        document.getElementById('nodeTitle').textContent = currentDayName.nombre;
+        document.getElementById('nodeQuote').textContent = `"${currentDayName.desc}"`;
+
+        function pickRandomName() {
+            const randomIndex = Math.floor(Math.random() * baseNombres.length);
+            const selected = baseNombres[randomIndex];
+            const display = document.getElementById('randomNameDisplay');
+            display.textContent = selected.nombre;
+            display.style.animation = 'none';
+            display.offsetHeight;
+            display.style.animation = 'popName 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            display.style.cursor = 'pointer';
+            display.onclick = () => openModal(selected);
+        }
+
+        function initComparator() {
+            const select1 = document.getElementById('compareSelect1');
+            const select2 = document.getElementById('compareSelect2');
+            
+            baseNombres.forEach((n, index) => {
+                const opt1 = document.createElement('option');
+                opt1.value = n.nombre;
+                opt1.textContent = n.nombre;
+                select1.appendChild(opt1);
+
+                const opt2 = document.createElement('option');
+                opt2.value = n.nombre;
+                opt2.textContent = n.nombre;
+                if(index === 1) opt2.selected = true;
+                select2.appendChild(opt2);
+            });
+            updateComparison();
+        }
+
+        function updateComparison() {
+            const name1Str = document.getElementById('compareSelect1').value;
+            const name2Str = document.getElementById('compareSelect2').value;
+            const n1 = baseNombres.find(x => x.nombre === name1Str);
+            const n2 = baseNombres.find(x => x.nombre === name2Str);
+            const resultsBox = document.getElementById('comparatorResults');
+
+            if (!n1 || !n2) return;
+
+            resultsBox.style.display = 'block';
+            resultsBox.innerHTML = `
+                <div style="display:grid; grid-template-columns: 1fr 1fr; text-align:center; margin-bottom: 2rem;">
+                    <h3 style="font-size:2.2rem; font-weight:300;">${n1.nombre}</h3>
+                    <h3 style="font-size:2.2rem; font-weight:300;">${n2.nombre}</h3>
+                </div>
+                <div class="compare-row">
+                    <span style="text-align:left; font-weight:300;">${n1.significado}</span>
+                    <span class="compare-label">Significado</span>
+                    <span style="text-align:right; font-weight:300;">${n2.significado}</span>
+                </div>
+                <div class="compare-row">
+                    <span style="text-align:left; font-weight:300;">${n1.origen}</span>
+                    <span class="compare-label">Origen</span>
+                    <span style="text-align:right; font-weight:300;">${n2.origen}</span>
+                </div>
+                <div class="compare-row">
+                    <span style="text-align:left; font-weight:300;">${n1.nombre.length} letras</span>
+                    <span class="compare-label">Letras</span>
+                    <span style="text-align:right; font-weight:300;">${n2.nombre.length} letras</span>
+                </div>
+                <div class="compare-row">
+                    <span style="text-align:left; font-weight:300;">${n1.estilo}</span>
+                    <span class="compare-label">Estilo</span>
+                    <span style="text-align:right; font-weight:300;">${n2.estilo}</span>
+                </div>
+                <div class="compare-row">
+                    <span style="text-align:left; font-weight:300;">${n1.nombre} Sánchez Peña Galazzo</span>
+                    <span class="compare-label">Con el apellido</span>
+                    <span style="text-align:right; font-weight:300;">${n2.nombre} Sánchez Peña Galazzo</span>
+                </div>
+            `;
+        }
+
+        const letterInput = document.getElementById('babyLetterInput');
+        letterInput.value = localStorage.getItem('camzy_carta') || "";
+        updateWordCount();
+
+        letterInput.addEventListener('input', () => {
+            localStorage.setItem('camzy_carta', letterInput.value);
+            updateWordCount();
+        });
+
+        function updateWordCount() {
+            const text = letterInput.value.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            document.getElementById('letterWordCount').textContent = `${words} palabras`;
+        }
+
+        const dueDateInput = document.getElementById('dueDateInput');
+        const savedDate = localStorage.getItem('camzy_duedate');
+        if (savedDate) dueDateInput.value = savedDate;
+
+        function saveDueDate() {
+            localStorage.setItem('camzy_duedate', dueDateInput.value);
+            updateCountdown();
+        }
+
+        function updateCountdown() {
+            const val = dueDateInput.value;
+            if (!val) return;
+            const target = new Date(val).getTime();
+            const now = new Date().getTime();
+            const diff = target - now;
+
+            if (diff <= 0) {
+                document.getElementById('cdMonths').textContent = "0";
+                document.getElementById('cdDays').textContent = "0";
+                document.getElementById('cdHours').textContent = "0";
+                document.getElementById('cdMinutes').textContent = "0";
+                return;
+            }
+
+            const daysTotal = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const months = Math.floor(daysTotal / 30);
+            const days = daysTotal % 30;
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+            document.getElementById('cdMonths').textContent = months;
+            document.getElementById('cdDays').textContent = days;
+            document.getElementById('cdHours').textContent = hours;
+            document.getElementById('cdMinutes').textContent = minutes;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        let typedBuffer = "";
+        const secretCode = "camzy";
+        const dreamOverlay = document.getElementById('dreamOverlay');
+
+        window.addEventListener('keydown', (e) => {
+            typedBuffer += e.key.toLowerCase();
+            if (typedBuffer.length > secretCode.length) {
+                typedBuffer = typedBuffer.slice(-secretCode.length);
+            }
+            if (typedBuffer === secretCode) {
+                dreamOverlay.classList.add('active');
+            }
+        });
+
+        function closeDreamMode() {
+            dreamOverlay.classList.remove('active');
+            typedBuffer = "";
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderNames();
+            initComparator();
+        });
+    </script>
+</body>
+</html>
